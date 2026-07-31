@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Personal Mitra Samira Travel | Syiar Baitullah</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="#" class="logo-area">
+                <img src="./asset/Logo samira.png" alt="Samira Travel Logo" class="header-logo">
+                <span class="logo-divider"></span>
+                <span class="logo-title">Samira Travel Indonesia</span>
+            </a>
+            <div class="header-action">
+                <a href="https://wa.me/6282217502205?text=Halo%20Mbak%20Ulan%20Putri%2C%20saya%20tertarik%20konsultasi%20paket%20umroh%20Samira%20Travel"
+                    target="_blank" class="btn btn-whatsapp header-wa-btn">
+                    <i class="fa-brands fa-whatsapp"></i> <span class="btn-text"></span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+
+    <section id="galeri" class="gallery-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Galeri Ulan Putri</span>
+                <div class="section-bar"></div>
+            </div>
+
+            <!-- Controls Panel: Search and Download Actions -->
+            <div class="controls-panel">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="gallery-search" placeholder="Cari foto, lokasi, atau momen...">
+                    <button id="search-clear" class="search-clear-btn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="download-controls">
+                    <button id="btn-select-mode" class="btn btn-outline-sm btn-download-act">
+                        <i class="fa-solid fa-square-check"></i> <span class="btn-text">Pilih Gambar</span>
+                    </button>
+                    <button id="btn-download-all" class="btn btn-outline-sm btn-download-act">
+                        <i class="fa-solid fa-download"></i> <span class="btn-text">Unduh Semua (.zip)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid Container -->
+            <div id="gallery-grid" class="gallery-grid">
+                <!-- Images will be rendered dynamically by JavaScript -->
+                <div class="gallery-skeleton-loader">
+                    <!-- Loading cards placeholder -->
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col-about">
+                <img src="./asset/Logo samira.png" alt="Samira Logo" class="footer-logo">
+                <p class="footer-text">Terima kasih untuk Ulan Putri, Semangat memperjuangkan Syiar Baitullah
+                </p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+
+
+            <div class="footer-bottom">
+                <div class="container footer-bottom-container">
+                    <p>&copy; 2026 Master IT | Edi Samsuar</p>
+
+                </div>
+            </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="lightbox-modal" aria-hidden="true" role="dialog">
+        <div class="lightbox-overlay"></div>
+        <div class="lightbox-content-container">
+            <button class="lightbox-close" aria-label="Tutup Galeri"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="lightbox-main-view">
+                <img id="lightbox-img" src="" alt="Detail Gambar">
+
+                <!-- Navigasi Gambar -->
+                <button class="lightbox-nav-btn prev" aria-label="Gambar Sebelumnya"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <button class="lightbox-nav-btn next" aria-label="Gambar Selanjutnya"><i
+                        class="fa-solid fa-chevron-right"></i></button>
+
+                <!-- Zoom Indicator -->
+                <div class="lightbox-zoom-indicator">100%</div>
+            </div>
+
+            <div class="lightbox-details-panel">
+                <div class="lightbox-category">Seminar SIU</div>
+                <h2 id="lightbox-title">Judul Foto</h2>
+                <p id="lightbox-desc">Deskripsi foto disini...</p>
+
+                <div class="lightbox-meta-info">
+                    <div class="meta-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="lightbox-location">Lokasi</span>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span id="lightbox-date">Tanggal</span>
+                    </div>
+                </div>
+
+                <div class="lightbox-quote-card">
+                    <p id="lightbox-inspiration">"Kata-kata motivasi..."</p>
+                </div>
+
+                <div class="lightbox-actions">
+                    <button id="btn-lightbox-play" class="btn-icon" title="Mulai Slideshow"><i
+                            class="fa-solid fa-play"></i></button>
+                    <button id="btn-lightbox-zoom" class="btn-icon" title="Perbesar"><i
+                            class="fa-solid fa-magnifying-glass-plus"></i></button>
+                    <a id="btn-lightbox-download" href="#" download class="btn-icon" title="Unduh Foto"><i
+                            class="fa-solid fa-download"></i></a>
+                    <button id="btn-lightbox-share" class="btn-icon" title="Salin Tautan"><i
+                            class="fa-solid fa-share-nodes"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Selection Action Bar -->
+    <div id="selection-action-bar" class="selection-action-bar">
+        <div class="container selection-bar-container">
+            <div class="selection-count">
+                <span id="selected-count-num">0</span> foto terpilih
+            </div>
+            <div class="selection-actions">
+                <button id="btn-select-all" class="btn btn-text-sm">Pilih Semua</button>
+                <button id="btn-cancel-selection" class="btn btn-text-sm">Batal</button>
+                <button id="btn-download-selected" class="btn btn-primary-sm">
+                    <i class="fa-solid fa-download"></i> Unduh Terpilih
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Progress Toast -->
+    <div id="download-progress-toast" class="download-progress-toast">
+        <div class="progress-toast-content">
+            <i class="fa-solid fa-spinner fa-spin progress-spinner"></i>
+            <div class="progress-info">
+                <span class="progress-status">Menyiapkan unduhan...</span>
+                <div class="progress-bar-container">
+                    <div id="download-progress-bar" class="download-progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+
+</html>
